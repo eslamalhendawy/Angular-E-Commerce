@@ -1,1 +1,43 @@
-<p>products works!</p>
+<div class="flex justify-between mb-8">
+  <select class=" px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs">
+    <option selected>Choose a category</option>
+    <option value="beauty">Beauty</option>
+    <option value="furniture">Furniture</option>
+    <option value="groceries">Groceries</option>
+    <option value="fragrances">Fragrances</option>
+  </select>
+  <div class="flex gap-4">
+    <input type="text" placeholder="Search" class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs">
+    <button class="bg-black text-white p-2.5 rounded-lg cursor-pointer">Sort Ascending</button>
+  </div>
+</div>
+<div class="mb-6">
+  <h2 class="text-2xl bold">Total Price:</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+  @for (product of productList; track product.id) {
+    <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
+      <div>
+        <img [src]="product.thumbnail" [alt]="product.description" />
+      </div>
+      <div class="flex items-center mb-3">
+        <h2 class="text-white dark:text-white text-lg font-medium">{{ product.title }}</h2>
+      </div>
+      <div class="mb-2">
+        <p class="">
+          {{ product.description }}
+        </p>
+      </div>
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-4">
+          <button class="bg-black text-white size-8 text-2xl rounded-xl">-</button>
+          <span>0</span>
+          <button class="bg-black text-white size-8 text-2xl rounded-xl">+</button>
+        </div>
+        <div>
+          <button class="bg-black text-white px-3 py-1 text-2xl rounded-xl">Buy</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
