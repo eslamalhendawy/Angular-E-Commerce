@@ -18,7 +18,7 @@
   @for (product of productList; track product.id) {
     <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
       <div>
-        <img [src]="product.thumbnail" [alt]="product.description" />
+        <img appZoom [src]="product.thumbnail" [alt]="product.description" />
       </div>
       <div class="flex items-center mb-3">
         <h2 class="text-white dark:text-white text-lg font-medium">{{ product.title }}</h2>
@@ -39,5 +39,7 @@
         </div>
       </div>
     </div>
+  }@empty{
+    <h4 class="font-3xl bold">No Products Found</h4>
   }
 </div>

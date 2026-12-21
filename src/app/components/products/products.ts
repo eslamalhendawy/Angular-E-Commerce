@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
+import { Zoom } from '../../directives/zoom';
 
 @Component({
-  imports: [],
+  imports: [Zoom],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Products } from '../components/products/products';
+import { Products } from './components/products/products';
 
 
 @Component({
