@@ -1,53 +1,25 @@
-<div class="flex flex-col md:flex-row gap-4 justify-between mb-8">
-  <select
-    class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
-    [(ngModel)]="selectedCategory"
-    (change)="applyFilters()"
-  >
-    <option value="">Choose Category</option>
-    <option value="">All</option>
-    @for (category of categories; track category) {
-      <option [value]="category.name">{{ category.name | titlecase }}</option>
-    }
-  </select>
-  <div class="flex flex-col md:flex-row gap-4">
-    <input
-      [(ngModel)]="query"
-      (input)="applyFilters()"
-      type="text"
-      placeholder="Search"
-      class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
-    />
-    <button
-      appButtonHover
-      (click)="toggleSort()"
-      class="bg-black text-white p-2.5 rounded-lg cursor-pointer duration-200"
-    >
-      Sort By Price
-    </button>
-  </div>
-</div>
-<div class="mb-6">
-  <h2 class="text-2xl bold">Total Price: {{ totalPrice }}$</h2>
-</div>
-<div class="mb-6">
-  <h2 class="text-2xl bold">Selected Category: {{ selectedCategory }}</h2>
-</div>
+
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
   @for (product of filteredProducts; track product.id) {
     <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
       <div>
         <img appZoom [src]="product.thumbnail" [alt]="product.description" />
       </div>
+
       <div class="flex items-center mb-3">
-        <h2 class="text-white dark:text-white text-lg font-medium">{{ product.title }}</h2>
+        <h2 class="text-white dark:text-white text-lg font-medium">
+          {{ product.title }}
+        </h2>
       </div>
+
       <div class="mb-2">
-        <p class="">Price: {{ product.price }}$</p>
+        <p>Price: {{ product.price }}$</p>
       </div>
+
       <div class="mb-2">
-        <p class="">Quantity: {{ product.stock }}</p>
+        <p>Quantity: {{ product.stock }}</p>
       </div>
+
       <div class="mb-2">
         <p (click)="toggleDescription(product.id)" class="cursor-pointer">
           {{
@@ -57,6 +29,7 @@
           }}
         </p>
       </div>
+
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-4">
           <button
@@ -67,6 +40,7 @@
           >
             -
           </button>
+
           <input
             #inp
             class="bg-white size-8 text-center rounded-xl quantity-input"
@@ -76,6 +50,7 @@
             [disabled]="product.stock === 0"
             value="1"
           />
+
           <button
             appButtonHover
             (click)="inp.value = (+inp.value + 1).toString()"
@@ -85,6 +60,7 @@
             +
           </button>
         </div>
+
         <div>
           <button
             appButtonHover
