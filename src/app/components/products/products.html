@@ -1,22 +1,22 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
   @for (product of filteredProducts; track product.id) {
-    <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
+    <div class="flex rounded-lg h-full p-8 flex-col duration-300" [ngClass]="isDarkMode ? 'bg-gray-800 text-white' : 'bg-teal-400 text-black'">
       <div>
         <img appZoom [src]="product.thumbnail" [alt]="product.description" />
       </div>
 
       <div class="flex items-center mb-3">
-        <h2 class="text-white dark:text-white text-lg font-medium">
+        <h2 class=" text-lg font-medium" >
           {{ product.title }}
         </h2>
       </div>
 
       <div class="mb-2">
-        <p>Price: {{ product.price }}$</p>
+        <p >Price: {{ product.price }}$</p>
       </div>
 
       <div class="mb-2">
-        <p>Quantity: {{ product.stock }}</p>
+        <p >Quantity: {{ product.stock }}</p>
       </div>
 
       <div class="mb-2">
@@ -39,7 +39,7 @@
           />
           <input
             #inp
-            class="bg-white size-8 text-center rounded-xl quantity-input"
+            class="bg-white size-8 text-center rounded-xl quantity-input text-black"
             type="number"
             min="1"
             [max]="product.stock"

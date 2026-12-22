@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { IProduct } from '../../models/iproduct';
 import { ICategories } from '../../models/icategories';
 import { Products } from '../products/products';
-import { TitleCasePipe } from '@angular/common';
+import { NgClass, TitleCasePipe } from '@angular/common';
+import { DynamicButton } from '../dynamic-button/dynamic-button';
 
 @Component({
   selector: 'app-master-products',
-  imports: [FormsModule, Products, TitleCasePipe],
+  imports: [FormsModule, Products, TitleCasePipe, DynamicButton, NgClass],
   templateUrl: './master-products.html',
   styleUrl: './master-products.css',
 })
@@ -26,6 +27,7 @@ export class MasterProducts {
   query = '';
   sort = 'asc';
   totalPrice = 0;
+  isDarkMode: boolean = false;
 
   constructor() {
     this.productList = [
@@ -1639,6 +1641,10 @@ export class MasterProducts {
     this.filteredProducts = [...this.productList];
   }
 
+  toggleDarkMode() {
+    this.isDarkMode = !this.isDarkMode;
+  }
+
   applyFilters() {
     this.filteredProducts = this.productList.filter((product) => {
       const matchesSearch = product.title.toLowerCase().includes(this.query.trim().toLowerCase());
@@ -1666,5 +1672,4 @@ export class MasterProducts {
   calcTotalPrice(price: number, quantity: number) {
     this.totalPrice += price * quantity;
   }
-
 }

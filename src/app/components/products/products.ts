@@ -5,15 +5,17 @@ import { DescriptionPipe } from '../../pipes/description-pipe';
 import { FormsModule } from '@angular/forms';
 import { ButtonHover } from '../../directives/button-hover';
 import { DynamicButton } from '../dynamic-button/dynamic-button';
+import { NgClass } from '@angular/common';
 
 @Component({
-  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton],
+  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton, NgClass],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
 export class Products {
   @Input() filteredProducts: IProduct[] = [];
+  @Input() isDarkMode: boolean = false;
 
   @Output() productBought = new EventEmitter<{
     price: number;
