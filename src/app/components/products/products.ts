@@ -1,18 +1,29 @@
 import { Component } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
+import { ICategories } from '../../models/icategories';
 import { Zoom } from '../../directives/zoom';
+import { TitleCasePipe } from '@angular/common';
+import { DescriptionPipe } from '../../pipes/description-pipe';
+import { FormsModule } from '@angular/forms';
+import { ButtonHover } from '../../directives/button-hover';
 
 @Component({
-  imports: [Zoom],
+  imports: [Zoom, DescriptionPipe, TitleCasePipe, FormsModule, ButtonHover],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
 export class Products {
-  //This Allows Null
-  //productList!: IProduct[]
   productList: IProduct[];
+  filteredProducts: IProduct[];
+  categories: ICategories[];
+  selectedCategory: string;
+  totalPrice: number;
+  sort: string;
+  query: string;
+  expandedProducts = new Set<number>();
   constructor() {
+    this.totalPrice = 0;
     this.productList = [
       {
         id: 1,
@@ -1621,5 +1632,56 @@ export class Products {
         thumbnail: 'https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp',
       },
     ];
+    this.filteredProducts = this.productList;
+    this.categories = [
+      { name: 'beauty' },
+      { name: 'furniture' },
+      { name: 'groceries' },
+      { name: 'fragrances' },
+    ];
+    this.selectedCategory = '';
+    this.sort = 'asc';
+    this.query = '';
+  }
+  showFullDescription = false;
+
+  toggleDescription(productId: number) {
+    if (this.expandedProducts.has(productId)) {
+      this.expandedProducts.delete(productId);
+    } else {
+      this.expandedProducts.add(productId);
+    }
+  }
+
+  calcTotalPrice(inp: any, product: IProduct) {
+    if (inp.value <= 0 || inp.value > product.stock) {
+      alert('Enter a valid count');
+      inp.value = '';
+      return;
+    }
+    this.totalPrice += inp.value * product.price;
+    product.stock -= inp.value;
+    inp.value = '';
+  }
+
+  toggleSort() {
+    if (this.sort === 'asc') {
+      this.sort = 'desc';
+      this.filteredProducts.sort((a, b) => b.price - a.price);
+    } else {
+      this.sort = 'asc';
+      this.filteredProducts.sort((a, b) => a.price - b.price);
+    }
+  }
+
+  applyFilters() {
+    this.filteredProducts = this.productList.filter((product) => {
+      const matchesSearch = product.title.toLowerCase().includes(this.query.trim().toLowerCase());
+
+      const matchesCategory =
+        this.selectedCategory === '' || product.category === this.selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    });
   }
 }

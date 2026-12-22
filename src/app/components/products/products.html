@@ -1,21 +1,40 @@
-<div class="flex justify-between mb-8">
-  <select class=" px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs">
-    <option selected>Choose a category</option>
-    <option value="beauty">Beauty</option>
-    <option value="furniture">Furniture</option>
-    <option value="groceries">Groceries</option>
-    <option value="fragrances">Fragrances</option>
+<div class="flex flex-col md:flex-row gap-4 justify-between mb-8">
+  <select
+    class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
+    [(ngModel)]="selectedCategory"
+    (change)="applyFilters()"
+  >
+    <option value="">Choose Category</option>
+    <option value="">All</option>
+    @for (category of categories; track category) {
+      <option [value]="category.name">{{ category.name | titlecase }}</option>
+    }
   </select>
-  <div class="flex gap-4">
-    <input type="text" placeholder="Search" class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs">
-    <button class="bg-black text-white p-2.5 rounded-lg cursor-pointer">Sort Ascending</button>
+  <div class="flex flex-col md:flex-row gap-4">
+    <input
+      [(ngModel)]="query"
+      (input)="applyFilters()"
+      type="text"
+      placeholder="Search"
+      class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
+    />
+    <button
+      appButtonHover
+      (click)="toggleSort()"
+      class="bg-black text-white p-2.5 rounded-lg cursor-pointer duration-200"
+    >
+      Sort By Price
+    </button>
   </div>
 </div>
 <div class="mb-6">
-  <h2 class="text-2xl bold">Total Price:</h2>
+  <h2 class="text-2xl bold">Total Price: {{ totalPrice }}$</h2>
+</div>
+<div class="mb-6">
+  <h2 class="text-2xl bold">Selected Category: {{ selectedCategory }}</h2>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-  @for (product of productList; track product.id) {
+  @for (product of filteredProducts; track product.id) {
     <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
       <div>
         <img appZoom [src]="product.thumbnail" [alt]="product.description" />
@@ -24,22 +43,61 @@
         <h2 class="text-white dark:text-white text-lg font-medium">{{ product.title }}</h2>
       </div>
       <div class="mb-2">
-        <p class="">
-          {{ product.description }}
+        <p class="">Price: {{ product.price }}$</p>
+      </div>
+      <div class="mb-2">
+        <p class="">Quantity: {{ product.stock }}</p>
+      </div>
+      <div class="mb-2">
+        <p (click)="toggleDescription(product.id)" class="cursor-pointer">
+          {{
+            expandedProducts.has(product.id)
+              ? product.description
+              : (product.description | description)
+          }}
         </p>
       </div>
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-4">
-          <button class="bg-black text-white size-8 text-2xl rounded-xl">-</button>
-          <span>0</span>
-          <button class="bg-black text-white size-8 text-2xl rounded-xl">+</button>
+          <button
+            appButtonHover
+            (click)="inp.value = (+inp.value - 1).toString()"
+            [disabled]="+inp.value <= 1"
+            class="bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl"
+          >
+            -
+          </button>
+          <input
+            #inp
+            class="bg-white size-8 text-center rounded-xl quantity-input"
+            type="number"
+            min="1"
+            [max]="product.stock"
+            [disabled]="product.stock === 0"
+            value="1"
+          />
+          <button
+            appButtonHover
+            (click)="inp.value = (+inp.value + 1).toString()"
+            [disabled]="+inp.value >= product.stock"
+            class="bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl"
+          >
+            +
+          </button>
         </div>
         <div>
-          <button class="bg-black text-white px-3 py-1 text-2xl rounded-xl">Buy</button>
+          <button
+            appButtonHover
+            class="bg-black text-white px-3 py-1 text-2xl rounded-xl cursor-pointer duration-200"
+            (click)="calcTotalPrice(inp, product)"
+            [disabled]="product.stock === 0"
+          >
+            Buy
+          </button>
         </div>
       </div>
     </div>
-  }@empty{
+  } @empty {
     <h4 class="font-3xl bold">No Products Found</h4>
   }
 </div>
