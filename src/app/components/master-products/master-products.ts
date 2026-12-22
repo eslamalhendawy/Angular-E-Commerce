@@ -1666,4 +1666,5 @@ export class MasterProducts {
   calcTotalPrice(price: number, quantity: number) {
     this.totalPrice += price * quantity;
   }
+
 }

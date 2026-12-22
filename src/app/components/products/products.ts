@@ -4,9 +4,10 @@ import { Zoom } from '../../directives/zoom';
 import { DescriptionPipe } from '../../pipes/description-pipe';
 import { FormsModule } from '@angular/forms';
 import { ButtonHover } from '../../directives/button-hover';
+import { DynamicButton } from '../dynamic-button/dynamic-button';
 
 @Component({
-  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover],
+  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
@@ -29,21 +30,21 @@ export class Products {
     }
   }
 
-  calcTotalPrice(inp: HTMLInputElement, product: IProduct) {
+  calcTotalPrice(inp: any, product: IProduct) {
     const quantity = Number(inp.value);
 
     if (quantity <= 0 || quantity > product.stock) {
       alert('Enter a valid count');
-      inp.value = '';
+      inp.value = '1';
       return;
     }
-
+    
     this.productBought.emit({
       price: product.price,
       quantity: quantity,
     });
 
     product.stock -= quantity;
-    inp.value = '';
+    inp.value = '1';
   }
 }

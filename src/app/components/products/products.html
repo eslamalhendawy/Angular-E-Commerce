@@ -1,4 +1,3 @@
-
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
   @for (product of filteredProducts; track product.id) {
     <div class="flex rounded-lg h-full dark:bg-gray-400 bg-teal-400 p-8 flex-col">
@@ -32,15 +31,12 @@
 
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-4">
-          <button
-            appButtonHover
-            (click)="inp.value = (+inp.value - 1).toString()"
+          <app-dynamic-button
+            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonText]="'-'"
             [disabled]="+inp.value <= 1"
-            class="bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl"
-          >
-            -
-          </button>
-
+            (buttonClick)="inp.value = (+inp.value - 1).toString()"
+          />
           <input
             #inp
             class="bg-white size-8 text-center rounded-xl quantity-input"
@@ -50,26 +46,20 @@
             [disabled]="product.stock === 0"
             value="1"
           />
-
-          <button
-            appButtonHover
-            (click)="inp.value = (+inp.value + 1).toString()"
+          <app-dynamic-button
+            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonText]="'+'"
             [disabled]="+inp.value >= product.stock"
-            class="bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl"
-          >
-            +
-          </button>
+            (buttonClick)="inp.value = (+inp.value + 1).toString()"
+          />
         </div>
 
         <div>
-          <button
-            appButtonHover
-            class="bg-black text-white px-3 py-1 text-2xl rounded-xl cursor-pointer duration-200"
-            (click)="calcTotalPrice(inp, product)"
-            [disabled]="product.stock === 0"
-          >
-            Buy
-          </button>
+          <app-dynamic-button
+            [buttonClasses]="'bg-black text-white px-3 py-1 text-2xl rounded-xl cursor-pointer duration-200'"
+            [buttonText]="'Buy'"
+            (buttonClick)="calcTotalPrice(inp, product)"
+          />
         </div>
       </div>
     </div>
