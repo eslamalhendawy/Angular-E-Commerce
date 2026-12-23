@@ -8,9 +8,14 @@ import { ActivatedRoute } from '@angular/router';
   templateUrl: './product.html',
 })
 export class Product implements OnInit {
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
-  }
   id: number = 0;
   private active = inject(ActivatedRoute);
+
+  getId(): number {
+    return (this.id = Number(this.active.snapshot.paramMap.get('id')));
+  }
+
+  ngOnInit(): void {
+    this.getId();
+  }
 }
