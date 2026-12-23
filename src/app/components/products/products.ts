@@ -1,34 +1,22 @@
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
 import { Zoom } from '../../directives/zoom';
 import { DescriptionPipe } from '../../pipes/description-pipe';
 import { FormsModule } from '@angular/forms';
-import { ButtonHover } from '../../directives/button-hover';
 import { DynamicButton } from '../dynamic-button/dynamic-button';
-import { NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { StaticData } from '../../services/static-data';
-import { LucideShoppingCart, LucideTrash } from '@lucide/angular';
+import { DynamicData } from '../../services/dynamic-data';
 
 @Component({
-  imports: [
-    Zoom,
-    DescriptionPipe,
-    FormsModule,
-    ButtonHover,
-    DynamicButton,
-    NgClass,
-    RouterLink,
-    LucideShoppingCart,
-    LucideTrash,
-  ],
+  imports: [Zoom, DescriptionPipe, FormsModule, DynamicButton, RouterLink],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
 export class Products {
   @Input() filteredProducts: IProduct[] = [];
-  staticData = inject(StaticData);
+  dynamicData = inject(DynamicData);
+  private cdr = inject(ChangeDetectorRef);
 
   @Output() productBought = new EventEmitter<{
     price: number;
@@ -64,6 +52,6 @@ export class Products {
   }
 
   deleteProduct(id: number) {
-    this.staticData.deleteProductById(id);
+    this.dynamicData.deleteProduct(id).subscribe(() => this.cdr.detectChanges());
   }
 }

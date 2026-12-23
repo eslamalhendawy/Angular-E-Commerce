@@ -1,26 +1,32 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IProduct } from '../../models/iproduct';
 import { ICategories } from '../../models/icategories';
 import { Products } from '../../components/products/products';
 import { TitleCasePipe } from '@angular/common';
-import { DynamicButton } from '../../components/dynamic-button/dynamic-button';
-import { StaticData } from '../../services/static-data';
 import { ProductFiltering } from '../../services/product-filtering';
 import { ProductSort } from '../../services/product-sort';
 import { RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { DynamicData } from '../../services/dynamic-data';
 
 @Component({
   selector: 'app-master-products',
-  imports: [FormsModule, Products, TitleCasePipe, DynamicButton, RouterLink],
+  imports: [FormsModule, Products, TitleCasePipe, RouterLink],
   templateUrl: './master-products.html',
   styleUrl: './master-products.css',
 })
-export class MasterProducts implements OnInit {
+export class MasterProducts implements OnInit, OnDestroy {
+  products: IProduct[] = [];
   filteredProducts: IProduct[] = [];
-  staticData = inject(StaticData);
+
+  dynamicData = inject(DynamicData);
   productSearch = inject(ProductFiltering);
   productSort = inject(ProductSort);
+  private cdr = inject(ChangeDetectorRef);
+
+  subscription!: Subscription;
+
   categories: ICategories[] = [
     { name: 'beauty' },
     { name: 'furniture' },
@@ -32,11 +38,24 @@ export class MasterProducts implements OnInit {
   query = '';
   sort = 'asc';
   totalPrice = 0;
-  isDarkMode: boolean = false;
+  isDarkMode = false;
+
+  getProducts() {
+    this.subscription = this.dynamicData.getAllProducts().subscribe({
+      next: (products) => {
+        this.products = products;
+        this.applyFilters();
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error fetching products:', error);
+      },
+    });
+  }
 
   applyFilters() {
     this.filteredProducts = this.productSearch.searchProducts(
-      this.staticData.getAllProducts(),
+      this.products,
       this.query,
       this.selectedCategory,
     );
@@ -57,16 +76,15 @@ export class MasterProducts implements OnInit {
     this.totalPrice += price * quantity;
   }
 
-  getProducts() {
-    this.filteredProducts = this.staticData.getAllProducts();
-  }
-
   filterProductsByCategory() {
-    this.filteredProducts = this.staticData.getProductsByCategory(this.selectedCategory);
+    this.applyFilters();
   }
 
   ngOnInit(): void {
     this.getProducts();
-    this.applyFilters();
+  }
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 }
