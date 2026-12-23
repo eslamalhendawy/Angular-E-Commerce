@@ -1,40 +1,40 @@
-<main class="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8 flex items-center">
+<main class="min-h-screen bg-[#f5f5f7] px-4 py-10 sm:px-6 lg:px-8 flex items-center dark:bg-[#101828]">
   <div class="mx-auto max-w-6xl">
-    <section class="grid gap-10 rounded-2xl bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-14">
+    <section class="grid gap-10 rounded-2xl bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-14 dark:bg-[#030712] dark:shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
       <div>
         <img
           src="{{ product?.images[0] }}"
           alt="{{ product?.title }}"
-          class="aspect-square w-full rounded-xl object-cover"
+          class="aspect-square w-full rounded-xl object-cover dark:ring-1 dark:ring-white/10"
         />
       </div>
 
       <div class="flex flex-col">
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-[#1d1d1f] sm:text-4xl dark:text-white">
           {{ product?.title }}
         </h1>
-        <p class="mt-6 text-3xl font-semibold text-slate-900">${{ product?.price }}</p>
-        <p class="mt-6 leading-7 text-slate-600">
+        <p class="mt-6 text-3xl font-semibold text-[#1d1d1f] dark:text-white">${{ product?.price }}</p>
+        <p class="mt-6 leading-7 text-[#6e6e73] dark:text-[#a1a1a6]">
           {{ product?.description }}
         </p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
-            class="flex-1 rounded-lg bg-indigo-600 px-6 py-3.5 font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            class="flex-1 rounded-xl bg-[#0071e3] px-6 py-3.5 font-semibold text-white transition hover:bg-[#0077ed] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/60 focus:ring-offset-2 dark:focus:ring-offset-[#1c1c1e]"
           >
             Add to cart
           </button>
           <a
             [routerLink]="['/edit-product', id]"
-            class="rounded-lg border border-slate-300 px-5 py-3.5 text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+            class="grid size-12 place-items-center rounded-xl border border-[#d2d2d7] text-[#1d1d1f] transition hover:bg-[#f5f5f7] active:scale-[0.96] cursor-pointer dark:border-[#48484a] dark:text-white dark:hover:bg-[#2c2c2e]"
           >
             <svg lucidePencil class="w-5 h-5"></svg>
           </a>
         </div>
-        <p class="mt-4 text-center text-sm text-slate-500">Free shipping on orders over $50</p>
+        <p class="mt-4 text-center text-sm text-[#86868b] dark:text-[#98989d]">Free shipping on orders over $50</p>
 
-        <div class="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-600">
+        <div class="mt-8 border-t border-[#d2d2d7] pt-6 text-sm text-[#6e6e73] dark:border-[#38383a] dark:text-[#a1a1a6]">
           <p>✓ Free returns within 30 days</p>
           <p class="mt-2">✓ Durable, water-resistant fabric</p>
         </div>

@@ -1,14 +1,14 @@
-<nav class="border-b">
+<nav class="border-b dark:bg-[#030712]">
   <div class="container mx-auto flex flex-wrap items-center justify-between p-4">
     <a class="flex items-center space-x-3 rtl:space-x-reverse" routerLink="/">
-      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap"
+      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap dark:text-white"
         >E-Commerce</span
       >
     </a>
     <button
       data-collapse-toggle="navbar-default"
       type="button"
-      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
       aria-controls="navbar-default"
       aria-expanded="false"
     >
@@ -30,24 +30,33 @@
         />
       </svg>
     </button>
-    <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+    <div class="hidden w-full md:flex items-center gap-2 md:w-auto font-medium" id="navbar-default">
       <ul
-        class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary"
+        class="flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary dark:border-gray-700 dark:bg-[#030712]"
       >
         <li>
-          <a routerLink="/" class="cursor-pointer block py-2 px-3 md:p-0" aria-current="page"
+          <a
+            routerLink="/"
+            class="cursor-pointer block py-2 px-3 md:p-0 dark:text-gray-200 dark:hover:text-white"
+            aria-current="page"
             >Home</a
           >
         </li>
         <li>
           <a
             routerLink="/products"
-            class="cursor-pointer block py-2 px-3 md:p-0"
+            class="cursor-pointer block py-2 px-3 md:p-0 dark:text-gray-200 dark:hover:text-white"
             aria-current="page"
             >Products</a
           >
         </li>
       </ul>
+      <button
+        (click)="theme.toggleTheme()"
+        class="px-4 py-2 rounded-lg bg-white text-gray-800 hover:bg-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer"
+      >
+        {{ theme.isDarkMode ? 'Light' : 'Dark' }}
+      </button>
     </div>
   </div>
 </nav>

@@ -11,14 +11,23 @@ import { StaticData } from '../../services/static-data';
 import { LucideShoppingCart, LucideTrash } from '@lucide/angular';
 
 @Component({
-  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton, NgClass, RouterLink, LucideShoppingCart, LucideTrash],
+  imports: [
+    Zoom,
+    DescriptionPipe,
+    FormsModule,
+    ButtonHover,
+    DynamicButton,
+    NgClass,
+    RouterLink,
+    LucideShoppingCart,
+    LucideTrash,
+  ],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
 export class Products {
   @Input() filteredProducts: IProduct[] = [];
-  @Input() isDarkMode: boolean = false;
   staticData = inject(StaticData);
 
   @Output() productBought = new EventEmitter<{

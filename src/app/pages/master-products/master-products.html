@@ -1,50 +1,48 @@
-<div class="container mx-auto p-10 min-h-screen">
-  <div class="flex flex-col md:flex-row gap-4 justify-between mb-8">
-    <div class="flex gap-4 items-center">
-      <app-dynamic-button
-        [buttonText]="isDarkMode ? 'Light Mode' : 'Dark Mode'"
-        [buttonClasses]="'px-4 py-2 rounded-lg bg-black text-white'"
-        (buttonClick)="toggleDarkMode()"
-      />
-      <select
-        class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
-        [(ngModel)]="selectedCategory"
-        (change)="filterProductsByCategory()"
-      >
-        <option value="all">All Categories</option>
-        @for (category of categories; track category.name) {
-          <option [value]="category.name">
-            {{ category.name | titlecase }}
-          </option>
-        }
-      </select>
+<div class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <div class="container mx-auto p-10 min-h-screen">
+    <div class="flex flex-col md:flex-row gap-4 justify-between mb-8">
+      <div class="flex gap-4 items-center">
+        <select
+          class="px-3 py-2.5 border border-gray-300 bg-white text-gray-900 text-sm rounded-lg shadow-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+          [(ngModel)]="selectedCategory"
+          (change)="filterProductsByCategory()"
+        >
+          <option value="all">All Categories</option>
+          @for (category of categories; track category.name) {
+            <option [value]="category.name">
+              {{ category.name | titlecase }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-4">
+        <input
+          [(ngModel)]="query"
+          /* (input)="applyFilters()" */
+          type="text"
+          placeholder="Search"
+          class="px-3 py-2.5 border border-gray-300 bg-white text-gray-900 text-sm rounded-lg shadow-xs placeholder-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400"
+        />
+
+        <button
+          (click)="toggleSort()"
+          class="bg-black text-white p-2.5 rounded-lg cursor-pointer duration-200 hover:bg-gray-800 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+        >
+          Sort By Price ({{ sort | titlecase }})
+        </button>
+      </div>
     </div>
 
-    <div class="flex flex-col md:flex-row gap-4">
-      <input
-        [(ngModel)]="query"
-        /* (input)="applyFilters()" */
-        type="text"
-        placeholder="Search"
-        class="px-3 py-2.5 border border-default-medium text-sm rounded-lg shadow-xs"
-      />
-
-      <button
-        (click)="toggleSort()"
-        class="bg-black text-white p-2.5 rounded-lg cursor-pointer duration-200"
-      >
-        Sort By Price ({{ sort | titlecase }})
-      </button>
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        Total Price: {{ totalPrice }}$
+      </h2>
     </div>
-  </div>
 
-  <div class="mb-6">
-    <h2 class="text-2xl font-bold">Total Price: {{ totalPrice }}$</h2>
+    <app-products
+      [filteredProducts]="filteredProducts"
+      (productBought)="calcTotalPrice($event.price, $event.quantity)"
+    />
   </div>
-
-  <app-products
-    [filteredProducts]="filteredProducts"
-    (productBought)="calcTotalPrice($event.price, $event.quantity)"
-    [isDarkMode]="isDarkMode"
-  />
 </div>

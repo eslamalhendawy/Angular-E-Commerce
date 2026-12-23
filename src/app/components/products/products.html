@@ -1,31 +1,30 @@
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 text-gray-900 dark:text-gray-100">
   @for (product of filteredProducts; track product.id) {
-    <div
-      class="flex rounded-lg h-full p-8 flex-col duration-300"
-      [ngClass]="isDarkMode ? 'bg-gray-800 text-white' : 'bg-teal-400 text-black'"
-    >
-      <div>
-        <a [routerLink]="['/product', product.id]">
-          <img appZoom [src]="product.thumbnail" [alt]="product.description" />
+    <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800 dark:shadow-black/20 dark:hover:shadow-2xl">
+      <div class="mb-5 overflow-hidden rounded-xl border border-gray-100 bg-gray-50 dark:border-gray-700 dark:bg-gray-900">
+        <a [routerLink]="['/product', product.id]" class="block">
+          <img appZoom [src]="product.thumbnail" [alt]="product.description" class="h-48 w-full object-contain p-3 transition-transform duration-300 hover:scale-105" />
         </a>
       </div>
 
-      <div class="flex items-center mb-3">
-        <h2 class="text-lg font-medium">
+      <div class="mb-3 flex items-start justify-between">
+        <h2 class="line-clamp-2 text-lg font-semibold tracking-tight">
           {{ product.title }}
         </h2>
       </div>
 
-      <div class="mb-2">
-        <p>Price: {{ product.price }}$</p>
+      <div class="mb-2 flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-sm dark:bg-gray-900/60">
+        <span class="font-medium text-gray-500 dark:text-gray-400">Price</span>
+        <p class="font-bold text-gray-900 dark:text-white">{{ product.price }}$</p>
       </div>
 
-      <div class="mb-2">
-        <p>Quantity: {{ product.stock }}</p>
+      <div class="mb-3 flex items-center justify-between px-1 text-sm">
+        <span class="text-gray-500 dark:text-gray-400">Quantity available</span>
+        <p class="font-semibold">{{ product.stock }}</p>
       </div>
 
-      <div class="mb-2">
-        <p (click)="toggleDescription(product.id)" class="cursor-pointer">
+      <div class="mb-5 min-h-14">
+        <p (click)="toggleDescription(product.id)" class="cursor-pointer text-sm leading-relaxed text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
           {{
             expandedProducts.has(product.id)
               ? product.description
@@ -34,17 +33,17 @@
         </p>
       </div>
 
-      <div class="flex justify-between items-center">
-        <div class="flex items-center gap-4">
+      <div class="mt-auto flex flex-wrap justify-between gap-3 border-t border-gray-100 pt-4 dark:border-gray-700">
+        <div class="flex items-center gap-2">
           <app-dynamic-button
-            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonClasses]="'bg-gray-900 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500 duration-200 cursor-pointer text-white size-8 text-xl rounded-lg shadow-sm'"
             [buttonText]="'-'"
             [disabled]="+inp.value <= 1"
             (buttonClick)="inp.value = (+inp.value - 1).toString()"
           />
           <input
             #inp
-            class="bg-white size-8 text-center rounded-xl quantity-input text-black"
+            class="size-8 rounded-lg border border-gray-300 bg-white text-center text-gray-900 quantity-input focus:border-gray-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white"
             type="number"
             min="1"
             [max]="product.stock"
@@ -52,23 +51,23 @@
             value="1"
           />
           <app-dynamic-button
-            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonClasses]="'bg-gray-900 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500 duration-200 cursor-pointer text-white size-8 text-xl rounded-lg shadow-sm'"
             [buttonText]="'+'"
             [disabled]="+inp.value >= product.stock"
             (buttonClick)="inp.value = (+inp.value + 1).toString()"
           />
         </div>
 
-        <div class="flex gap-1">
+        <div class="flex gap-2">
           <app-dynamic-button
-            [buttonClasses]="'bg-black text-white px-3 py-1 text-xl rounded-xl cursor-pointer duration-200'"
+            [buttonClasses]="'bg-gray-900 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500 text-white px-3 py-1 text-sm font-medium rounded-lg cursor-pointer duration-200 shadow-sm'"
             [buttonText]="'Buy'"
             (buttonClick)="calcTotalPrice(inp, product)"
           />
 
           <button
             (click)="deleteProduct(product.id)"
-            class="bg-red-600 text-white px-3 py-1 text-xl rounded-xl cursor-pointer duration-200"
+            class="rounded-lg bg-red-600 px-3 py-1 text-sm font-medium text-white shadow-sm transition-colors duration-200 hover:bg-red-700 cursor-pointer dark:bg-red-700 dark:hover:bg-red-600"
           >
             Delete
           </button>
@@ -76,6 +75,6 @@
       </div>
     </div>
   } @empty {
-    <h4 class="font-3xl bold">No Products Found</h4>
+    <h4 class="bold font-3xl text-gray-900 dark:text-gray-100">No Products Found</h4>
   }
 </div>

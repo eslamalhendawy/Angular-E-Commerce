@@ -29,10 +29,6 @@ export class MasterProducts implements OnInit {
   totalPrice = 0;
   isDarkMode: boolean = false;
 
-  toggleDarkMode() {
-    this.isDarkMode = !this.isDarkMode;
-  }
-
   // applyFilters() {
   //   this.filteredProducts = this.productList.filter((product) => {
   //     const matchesSearch = product.title.toLowerCase().includes(this.query.trim().toLowerCase());
