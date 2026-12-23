@@ -1,73 +1,80 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
   @for (product of filteredProducts; track product.id) {
-    <a [routerLink]="['/product', product.id]">
-      <div
-        class="flex rounded-lg h-full p-8 flex-col duration-300"
-        [ngClass]="isDarkMode ? 'bg-gray-800 text-white' : 'bg-teal-400 text-black'"
-      >
-        <div>
+    <div
+      class="flex rounded-lg h-full p-8 flex-col duration-300"
+      [ngClass]="isDarkMode ? 'bg-gray-800 text-white' : 'bg-teal-400 text-black'"
+    >
+      <div>
+        <a [routerLink]="['/product', product.id]">
           <img appZoom [src]="product.thumbnail" [alt]="product.description" />
+        </a>
+      </div>
+
+      <div class="flex items-center mb-3">
+        <h2 class="text-lg font-medium">
+          {{ product.title }}
+        </h2>
+      </div>
+
+      <div class="mb-2">
+        <p>Price: {{ product.price }}$</p>
+      </div>
+
+      <div class="mb-2">
+        <p>Quantity: {{ product.stock }}</p>
+      </div>
+
+      <div class="mb-2">
+        <p (click)="toggleDescription(product.id)" class="cursor-pointer">
+          {{
+            expandedProducts.has(product.id)
+              ? product.description
+              : (product.description | description)
+          }}
+        </p>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-4">
+          <app-dynamic-button
+            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonText]="'-'"
+            [disabled]="+inp.value <= 1"
+            (buttonClick)="inp.value = (+inp.value - 1).toString()"
+          />
+          <input
+            #inp
+            class="bg-white size-8 text-center rounded-xl quantity-input text-black"
+            type="number"
+            min="1"
+            [max]="product.stock"
+            [disabled]="product.stock === 0"
+            value="1"
+          />
+          <app-dynamic-button
+            [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
+            [buttonText]="'+'"
+            [disabled]="+inp.value >= product.stock"
+            (buttonClick)="inp.value = (+inp.value + 1).toString()"
+          />
         </div>
 
-        <div class="flex items-center mb-3">
-          <h2 class="text-lg font-medium">
-            {{ product.title }}
-          </h2>
-        </div>
+        <div class="flex gap-1">
+          <app-dynamic-button
+            [buttonClasses]="'bg-black text-white px-3 py-1 text-xl rounded-xl cursor-pointer duration-200'"
+            [buttonText]="'Buy'"
+            (buttonClick)="calcTotalPrice(inp, product)"
+          />
 
-        <div class="mb-2">
-          <p>Price: {{ product.price }}$</p>
-        </div>
-
-        <div class="mb-2">
-          <p>Quantity: {{ product.stock }}</p>
-        </div>
-
-        <div class="mb-2">
-          <p (click)="toggleDescription(product.id)" class="cursor-pointer">
-            {{
-              expandedProducts.has(product.id)
-                ? product.description
-                : (product.description | description)
-            }}
-          </p>
-        </div>
-
-        <div class="flex justify-between items-center">
-          <div class="flex items-center gap-4">
-            <app-dynamic-button
-              [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
-              [buttonText]="'-'"
-              [disabled]="+inp.value <= 1"
-              (buttonClick)="inp.value = (+inp.value - 1).toString()"
-            />
-            <input
-              #inp
-              class="bg-white size-8 text-center rounded-xl quantity-input text-black"
-              type="number"
-              min="1"
-              [max]="product.stock"
-              [disabled]="product.stock === 0"
-              value="1"
-            />
-            <app-dynamic-button
-              [buttonClasses]="'bg-black duration-200 cursor-pointer text-white size-8 text-2xl rounded-xl'"
-              [buttonText]="'+'"
-              [disabled]="+inp.value >= product.stock"
-              (buttonClick)="inp.value = (+inp.value + 1).toString()"
-            />
-          </div>
-
-          <div>
-            <app-dynamic-button
-              [buttonClasses]="'bg-black text-white px-3 py-1 text-2xl rounded-xl cursor-pointer duration-200'"
-              [buttonText]="'Buy'"
-              (buttonClick)="calcTotalPrice(inp, product)"
-            />
-          </div>
+          <button
+            (click)="deleteProduct(product.id)"
+            class="bg-red-600 text-white px-3 py-1 text-xl rounded-xl cursor-pointer duration-200"
+          >
+            Delete
+          </button>
         </div>
       </div>
-    </a>
+    </div>
   } @empty {
     <h4 class="font-3xl bold">No Products Found</h4>
   }
