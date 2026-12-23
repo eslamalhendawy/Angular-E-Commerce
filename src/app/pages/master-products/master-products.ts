@@ -2,13 +2,13 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IProduct } from '../../models/iproduct';
 import { ICategories } from '../../models/icategories';
-import { Products } from '../products/products';
-import { NgClass, TitleCasePipe } from '@angular/common';
-import { DynamicButton } from '../dynamic-button/dynamic-button';
+import { Products } from '../../components/products/products';
+import { TitleCasePipe } from '@angular/common';
+import { DynamicButton } from '../../components/dynamic-button/dynamic-button';
 
 @Component({
   selector: 'app-master-products',
-  imports: [FormsModule, Products, TitleCasePipe, DynamicButton, NgClass],
+  imports: [FormsModule, Products, TitleCasePipe, DynamicButton],
   templateUrl: './master-products.html',
   styleUrl: './master-products.css',
 })

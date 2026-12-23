@@ -6,9 +6,10 @@ import { FormsModule } from '@angular/forms';
 import { ButtonHover } from '../../directives/button-hover';
 import { DynamicButton } from '../dynamic-button/dynamic-button';
 import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton, NgClass],
+  imports: [Zoom, DescriptionPipe, FormsModule, ButtonHover, DynamicButton, NgClass, RouterLink],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
