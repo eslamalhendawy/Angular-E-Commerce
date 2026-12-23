@@ -8,10 +8,11 @@ import { DynamicButton } from '../../components/dynamic-button/dynamic-button';
 import { StaticData } from '../../services/static-data';
 import { ProductFiltering } from '../../services/product-filtering';
 import { ProductSort } from '../../services/product-sort';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-master-products',
-  imports: [FormsModule, Products, TitleCasePipe, DynamicButton],
+  imports: [FormsModule, Products, TitleCasePipe, DynamicButton, RouterLink],
   templateUrl: './master-products.html',
   styleUrl: './master-products.css',
 })
