@@ -6,6 +6,8 @@ import { Products } from '../../components/products/products';
 import { TitleCasePipe } from '@angular/common';
 import { DynamicButton } from '../../components/dynamic-button/dynamic-button';
 import { StaticData } from '../../services/static-data';
+import { ProductFiltering } from '../../services/product-filtering';
+import { ProductSort } from '../../services/product-sort';
 
 @Component({
   selector: 'app-master-products',
@@ -16,6 +18,8 @@ import { StaticData } from '../../services/static-data';
 export class MasterProducts implements OnInit {
   filteredProducts: IProduct[] = [];
   staticData = inject(StaticData);
+  productSearch = inject(ProductFiltering);
+  productSort = inject(ProductSort);
   categories: ICategories[] = [
     { name: 'beauty' },
     { name: 'furniture' },
@@ -29,28 +33,23 @@ export class MasterProducts implements OnInit {
   totalPrice = 0;
   isDarkMode: boolean = false;
 
-  // applyFilters() {
-  //   this.filteredProducts = this.productList.filter((product) => {
-  //     const matchesSearch = product.title.toLowerCase().includes(this.query.trim().toLowerCase());
+  applyFilters() {
+    this.filteredProducts = this.productSearch.searchProducts(
+      this.staticData.getAllProducts(),
+      this.query,
+      this.selectedCategory,
+    );
 
-  //     const matchesCategory =
-  //       this.selectedCategory === '' || product.category === this.selectedCategory;
-
-  //     return matchesSearch && matchesCategory;
-  //   });
-
-  //   this.applySort();
-  // }
-
-  toggleSort() {
-    this.sort = this.sort === 'asc' ? 'desc' : 'asc';
     this.applySort();
   }
 
   applySort() {
-    this.filteredProducts = [...this.filteredProducts].sort((a, b) => {
-      return this.sort === 'asc' ? a.price - b.price : b.price - a.price;
-    });
+    this.filteredProducts = this.productSort.sortProducts(this.filteredProducts, this.sort);
+  }
+
+  toggleSort() {
+    this.sort = this.sort === 'asc' ? 'desc' : 'asc';
+    this.applySort();
   }
 
   calcTotalPrice(price: number, quantity: number) {
@@ -67,5 +66,6 @@ export class MasterProducts implements OnInit {
 
   ngOnInit(): void {
     this.getProducts();
+    this.applyFilters();
   }
 }
