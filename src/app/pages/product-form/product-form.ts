@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
-import { StaticData } from '../../services/static-data';
+import { DynamicData } from '../../services/dynamic-data';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -14,33 +14,50 @@ export class ProductForm implements OnInit {
   id: number = 0;
   active = inject(ActivatedRoute);
   product: IProduct = {} as IProduct;
-  staticData = inject(StaticData);
+  dynamicData = inject(DynamicData);
   router = inject(Router);
+  cdr = inject(ChangeDetectorRef);
 
   getId() {
     this.id = Number(this.active.snapshot.paramMap.get('id'));
   }
 
+
   ngOnInit(): void {
-  this.getId();
+    this.getId();
 
-  if (this.id) {
-    const p = this.staticData.getProductById(this.id);
+    console.log('Product ID:', this.id);
 
-    if (p) {
-      this.product = { ...p };
+    if (this.id) {
+      this.dynamicData.getProductById(this.id).subscribe({
+        next: (p) => {
+          this.product = { ...p };
+          this.cdr.detectChanges();
+        },
+        error: (err) => console.error(err),
+      });
     }
   }
-}
 
   submitProduct() {
-    if (!this.product) return;
     if (this.id) {
-      this.staticData.editProduct(this.id, this.product);
-      this.router.navigateByUrl('/products');
+      this.dynamicData.updateProduct(this.id, this.product).subscribe({
+        next: () => {
+          this.router.navigateByUrl('/products');
+        },
+        error: (err) => {
+          console.error('Error updating product:', err);
+        },
+      });
     } else {
-      this.staticData.createProduct(this.product);
-      this.router.navigateByUrl('/products');
+      this.dynamicData.createProduct(this.product).subscribe({
+        next: () => {
+          this.router.navigateByUrl('/products');
+        },
+        error: (err) => {
+          console.error('Error creating product:', err);
+        },
+      });
     }
   }
 }
