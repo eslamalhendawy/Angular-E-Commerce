@@ -49,6 +49,7 @@
     <app-products
       [filteredProducts]="filteredProducts"
       (productBought)="calcTotalPrice($event.price, $event.quantity)"
+      (productDeleted)="onProductDeleted($event)"
     />
   </div>
 </div>

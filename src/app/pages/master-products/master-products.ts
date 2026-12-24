@@ -76,6 +76,12 @@ export class MasterProducts implements OnInit, OnDestroy {
     this.totalPrice += price * quantity;
   }
 
+  onProductDeleted(id: number) {
+    this.products = this.products.filter((product) => product.id !== id);
+    this.applyFilters();
+    this.cdr.detectChanges();
+  }
+
   filterProductsByCategory() {
     this.applyFilters();
   }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { IProduct } from '../../models/iproduct';
 import { Zoom } from '../../directives/zoom';
 import { DescriptionPipe } from '../../pipes/description-pipe';
@@ -16,12 +16,12 @@ import { DynamicData } from '../../services/dynamic-data';
 export class Products {
   @Input() filteredProducts: IProduct[] = [];
   dynamicData = inject(DynamicData);
-  private cdr = inject(ChangeDetectorRef);
 
   @Output() productBought = new EventEmitter<{
     price: number;
     quantity: number;
   }>();
+  @Output() productDeleted = new EventEmitter<number>();
 
   expandedProducts = new Set<number>();
 
@@ -52,6 +52,9 @@ export class Products {
   }
 
   deleteProduct(id: number) {
-    this.dynamicData.deleteProduct(id).subscribe(() => this.cdr.detectChanges());
+    this.dynamicData.deleteProduct(id).subscribe({
+      next: () => this.productDeleted.emit(id),
+      error: (error) => console.error('Error deleting product:', error),
+    });
   }
 }
