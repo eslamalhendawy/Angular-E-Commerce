@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './components/main-layout/main-layout';
 import { Home } from './pages/home/home';
+import { Login } from './pages/login/login';
+import { SignUp } from './pages/sign-up/sign-up';
 
+ 
 export const routes: Routes = [
   {
     path: '',
@@ -29,6 +32,8 @@ export const routes: Routes = [
       },
     ],
   },
+  { path: 'login', component: Login }, 
+  { path: 'sign-up', component: SignUp }, 
   {
     path: '**',
     loadComponent: () =>

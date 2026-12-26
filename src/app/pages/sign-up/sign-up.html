@@ -1,0 +1,64 @@
+<main class="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+	<section class="mx-auto w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8" aria-labelledby="signup-title">
+		<h1 id="signup-title" class="text-3xl font-bold tracking-tight text-slate-900">Create your account</h1>
+		<p class="mt-2 text-sm text-slate-600">Enter your details to sign up.</p>
+
+		<form class="mt-8 space-y-5">
+			<div>
+				<label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">Full name</label>
+				<input id="name" name="name" type="text" autocomplete="name" required
+					class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+			</div>
+
+			<div>
+				<label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+				<input id="email" name="email" type="email" autocomplete="email" required
+					class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+			</div>
+
+			<div>
+				<label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
+				<input id="password" name="password" type="password" autocomplete="new-password" required
+					class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+			</div>
+
+			<fieldset class="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-2">
+				<legend class="px-2 text-sm font-semibold text-slate-700">Address</legend>
+				<div>
+					<label for="city" class="mb-1.5 block text-sm font-medium text-slate-700">City</label>
+					<input id="city" name="city" type="text" autocomplete="address-level2" required
+						class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+				</div>
+
+				<div>
+					<label for="street" class="mb-1.5 block text-sm font-medium text-slate-700">Street</label>
+					<input id="street" name="street" type="text" autocomplete="street-address" required
+						class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+				</div>
+			</fieldset>
+
+			<div>
+				<label for="gender" class="mb-1.5 block text-sm font-medium text-slate-700">Gender</label>
+				<select id="gender" name="gender" required
+					class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+					<option value="" disabled selected>Select your gender</option>
+					<option value="female">Female</option>
+					<option value="male">Male</option>
+					<option value="non-binary">Non-binary</option>
+					<option value="prefer-not-to-say">Prefer not to say</option>
+				</select>
+			</div>
+
+			<div>
+				<label for="phone" class="mb-1.5 block text-sm font-medium text-slate-700">Phone number</label>
+				<input id="phone" name="phone" type="tel" autocomplete="tel" required
+					class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+			</div>
+
+			<button type="submit"
+				class="mt-2 w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 active:bg-indigo-800">
+				Sign up
+			</button>
+		</form>
+	</section>
+</main>

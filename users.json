@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Ava Johnson",
+    "email": "ava.johnson@example.com",
+    "phoneNumbers": ["+1-202-555-0101"],
+    "password": "DemoPass1!",
+    "address": {
+      "city": "Springfield",
+      "street": "123 Maple Street"
+    },
+    "gender": "female"
+  },
+  {
+    "id": 2,
+    "name": "Liam Smith",
+    "email": "liam.smith@example.com",
+    "phoneNumbers": ["+1-202-555-0102"],
+    "password": "DemoPass2!",
+    "address": {
+      "city": "Riverside",
+      "street": "45 Oak Avenue"
+    },
+    "gender": "male"
+  },
+  {
+    "id": 3,
+    "name": "Mia Williams",
+    "email": "mia.williams@example.com",
+    "phoneNumbers": ["+1-202-555-0103"],
+    "password": "DemoPass3!",
+    "address": {
+      "city": "Fairview",
+      "street": "78 Cedar Lane"
+    },
+    "gender": "female"
+  },
+  {
+    "id": 4,
+    "name": "Noah Brown",
+    "email": "noah.brown@example.com",
+    "phoneNumbers": ["+1-202-555-0104"],
+    "password": "DemoPass4!",
+    "address": {
+      "city": "Lakewood",
+      "street": "210 Pine Road"
+    },
+    "gender": "male"
+  },
+  {
+    "id": 5,
+    "name": "Isabella Davis",
+    "email": "isabella.davis@example.com",
+    "phoneNumbers": ["+1-202-555-0105"],
+    "password": "DemoPass5!",
+    "address": {
+      "city": "Hillcrest",
+      "street": "9 Birch Court"
+    },
+    "gender": "female"
+  },
+  {
+    "id": 6,
+    "name": "Ethan Miller",
+    "email": "ethan.miller@example.com",
+    "phoneNumbers": ["+1-202-555-0106"],
+    "password": "DemoPass6!",
+    "address": {
+      "city": "Brookfield",
+      "street": "56 Willow Drive"
+    },
+    "gender": "male"
+  },
+  {
+    "id": 7,
+    "name": "Sophia Wilson",
+    "email": "sophia.wilson@example.com",
+    "phoneNumbers": ["+1-202-555-0107"],
+    "password": "DemoPass7!",
+    "address": {
+      "city": "Outride",
+      "street": "301 Elm Street"
+    },
+    "gender": "female"
+  },
+  {
+    "id": 8,
+    "name": "Lucas Moore",
+    "email": "lucas.moore@example.com",
+    "phoneNumbers": ["+1-202-555-0108"],
+    "password": "DemoPass8!",
+    "address": {
+      "city": "Westhaven",
+      "street": "17 Cherry Boulevard"
+    },
+    "gender": "male"
+  },
+  {
+    "id": 9,
+    "name": "Amelia Taylor",
+    "email": "amelia.taylor@example.com",
+    "phoneNumbers": ["+1-202-555-0109"],
+    "password": "DemoPass9!",
+    "address": {
+      "city": "Meadowbrook",
+      "street": "88 Aspen Way"
+    },
+    "gender": "female"
+  },
+  {
+    "id": 10,
+    "name": "Oliver Anderson",
+    "email": "oliver.anderson@example.com",
+    "phoneNumbers": ["+1-202-555-0110"],
+    "password": "DemoPass10!",
+    "address": {
+      "city": "Stonebridge",
+      "street": "142 Poplar Street"
+    },
+    "gender": "male"
+  }
+]

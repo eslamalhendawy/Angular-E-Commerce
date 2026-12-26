@@ -1,0 +1,50 @@
+<main class="flex min-h-screen items-center justify-center bg-gray-100 px-4">
+  <section class="w-full max-w-md rounded-xl bg-white p-8 shadow-lg">
+    <h1 class="mb-6 text-center text-2xl font-bold text-gray-900">Sign in</h1>
+    <form class="space-y-5" [formGroup]="userLogin">
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+        <input
+          formControlName="email"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 mb-2"
+        />
+        <div [hidden]="email?.valid || email?.untouched" class="text-sm text-red-500">
+          @if (email?.errors?.['required']) {
+            <p>Email is required.</p>
+          }
+          @if (email?.errors?.['pattern']) {
+            <p>Invalid email format.</p>
+          }
+        </div>
+      </div>
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium text-gray-700">Password</label>
+        <input
+          formControlName="password"
+          type="password"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        />
+        <div [hidden]="password?.valid || password?.untouched" class="text-sm text-red-500">
+          @if (password?.errors?.['required']) {
+            <p>Password is required.</p>
+          }
+          @if (password?.errors?.['pattern']) {
+            <p>Password must be at least 6 characters long.</p>
+          }
+        </div>
+      </div>
+      <button
+        type="submit"
+        class="w-full rounded-lg cursor-pointer bg-blue-600 px-4 py-2.5 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+      >
+        Sign In
+      </button>
+      <a routerLink="/sign-up"
+        type="button"
+        class="w-full block text-center cursor-pointer rounded-lg border border-blue-600 px-4 py-2.5 font-semibold text-blue-600 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+      >
+        Sign Up
+      </a>
+    </form>
+  </section>
+</main>
